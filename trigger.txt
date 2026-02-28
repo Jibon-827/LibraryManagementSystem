@@ -1,0 +1,10 @@
+CREATE TRIGGER `update_availability` AFTER UPDATE ON `book`
+ FOR EACH ROW BEGIN
+UPDATE reservation
+    SET quantity = (
+        SELECT availability
+        FROM book
+        WHERE book_name = reservation.reserved_for
+    )
+    WHERE reserved_for = reservation.reserved_for;
+END
